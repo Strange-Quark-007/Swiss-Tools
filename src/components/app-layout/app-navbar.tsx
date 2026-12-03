@@ -11,7 +11,6 @@ import { useT } from '@/i18n/utils';
 import { getPageTitle } from '@/lib/utils';
 import { useAppStore } from '@/store/app-store';
 
-import { AppNavbarMenu } from './app-navbar-menu';
 import { Button } from '../common/button';
 import { useAppCommand } from '../providers/app-command-provider';
 import { ToggleTheme } from '../theme/toggle-theme';
@@ -19,6 +18,8 @@ import { Heading } from '../typography/heading';
 import { Text } from '../typography/text';
 import { CommandShortcut } from '../ui/command';
 import { useSidebar } from '../ui/sidebar';
+
+import { AppNavbarMenu } from './app-navbar-menu';
 
 interface Props {
   title: string;

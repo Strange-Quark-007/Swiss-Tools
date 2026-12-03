@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { useTemperatureConverterStore } from './temperature-converter-store';
 import { bulkConvertTemperature, TEMPERATURES, TemperatureType } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: TemperatureType;

@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { useAreaConverterStore } from './area-converter-store';
 import { AREAS, AreaType, bulkConvertArea } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: AreaType;

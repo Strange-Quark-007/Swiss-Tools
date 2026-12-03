@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { useTimeConverterStore } from './time-converter-store';
 import { bulkConvertTime, TIMES, TimeType } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: TimeType;

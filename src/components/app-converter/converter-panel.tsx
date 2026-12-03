@@ -8,8 +8,9 @@ import { FlexContainer } from '@/components/content-layout/flex-container';
 import { useT } from '@/i18n/utils';
 import { ConverterPanelProps } from '@/types/converter-panel';
 
-import { PanelActions } from './panel-actions';
 import { BaseTextarea } from '../common/base-textarea';
+
+import { PanelActions } from './panel-actions';
 
 export const ConverterPanel = <SelectorProps extends object>({
   type,

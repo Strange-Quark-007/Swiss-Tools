@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { useSpeedConverterStore } from './speed-converter-store';
 import { bulkConvertSpeed, SPEEDS, SpeedType } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: SpeedType;

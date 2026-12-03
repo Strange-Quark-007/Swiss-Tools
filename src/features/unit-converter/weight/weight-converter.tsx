@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { bulkConvertWeight, WEIGHTS, WeightType } from './utils';
 import { useWeightConverterStore } from './weight-converter-store';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: WeightType;
