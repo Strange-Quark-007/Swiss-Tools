@@ -119,6 +119,26 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+:root[data-keyboard-nav='true'] {
+  --ring: oklch(0.546 0.245 262.881);
+  --sidebar-ring: oklch(0.546 0.245 262.881);
+}
+
+.dark[data-keyboard-nav='true'] {
+  --ring: oklch(0.68 0.19 255);
+  --sidebar-ring: oklch(0.68 0.19 255);
+}
+
+:root[data-keyboard-nav='true'] {
+  --ring: oklch(0.546 0.245 262.881);
+  --sidebar-ring: oklch(0.546 0.245 262.881);
+}
+
+.dark[data-keyboard-nav='true'] {
+  --ring: oklch(0.68 0.19 255);
+  --sidebar-ring: oklch(0.68 0.19 255);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -1,7 +1,8 @@
 'use client';
 
 import { cn } from 'cn';
-import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
 
 import SwissTools from '@/assets/icons/SwissTools';
@@ -24,6 +25,7 @@ import { useFavorites } from '@/hooks/use-favorites';
 import { useTrackEvent } from '@/hooks/use-ga-events';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useT } from '@/i18n/utils';
+import { useRovingFocus } from '@/keyboard-navigation/use-roving-focus';
 import { usePreferencesStore } from '@/store/preferences-store';
 import { AppModuleGroup } from '@/types/app-module';
 
@@ -31,8 +33,8 @@ export function AppSidebar() {
   const { t } = useT();
   const trackEvent = useTrackEvent();
 
-  const router = useRouter();
   const pathname = usePathname();
+  const isNoSidebarRoute = ROUTES_WITHOUT_SIDEBAR.includes(pathname as ROUTES);
 
   const { open, setOpen } = useSidebar();
   const isMobile = useIsMobile();
@@ -47,7 +49,19 @@ export function AppSidebar() {
   const scrollSpeedRef = useRef<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
   const restoreRef = useRef<{ wasOpen: boolean } | null>(null);
+  const wasNoSidebarRouteRef = useRef(isNoSidebarRoute);
+
+  const { containerRef: rovingContainerRef, rovingProps } = useRovingFocus<HTMLDivElement>({
+    itemSelector: '[data-sidebar="group-label"], [data-sidebar="menu-button"]',
+    secondarySelector: '[data-roving-secondary="true"]',
+    activeSelector: '[data-active="true"]',
+    rowSelector: '[data-sidebar="menu-item"]',
+    groupSelector: '[data-sidebar="group"]',
+    groupTriggerSelector: '[data-sidebar="group-label"], [data-sidebar="menu-button"][aria-expanded]',
+    syncKey: `${pathname}:${open}:${favs.length}`,
+  });
 
   const startAutoScroll = useCallback((container: HTMLDivElement, speed: number) => {
     containerRef.current = container;
@@ -177,32 +191,49 @@ export function AppSidebar() {
     stopAutoScroll();
   };
 
+  useEffect(() => {
+    // When navigating from a route without a sidebar (e.g. landing) to one with a sidebar,
+    // focus remains inside <main>; moving focus to the sidebar header restores top-down tab order.
+    if (wasNoSidebarRouteRef.current && !isNoSidebarRoute) {
+      headerRef.current?.focus({ preventScroll: true });
+    }
+    wasNoSidebarRouteRef.current = isNoSidebarRoute;
+  }, [isNoSidebarRoute]);
+
   const ariaHidden = pathname === ROUTES.DASHBOARD;
 
-  if (ROUTES_WITHOUT_SIDEBAR.includes(pathname as ROUTES)) {
+  if (isNoSidebarRoute) {
     return null;
   }
 
   return (
     <Sidebar collapsible="icon">
       <div ref={railRef} className="contents" onDragEnter={handleRailDragEnter}>
-        <SidebarHeader className="flex items-center justify-center sticky top-0 z-10 w-full h-16 bg-background/95 shadow backdrop-blur supports-[backdrop-filter]:bg-background/60 dark:shadow-secondary">
-          <SwissTools
-            className="size-8 [[data-state=expanded]_&]:hidden [[data-mobile=true]_&]:hidden hover:cursor-pointer"
-            onClick={() => router.push(ROUTES.HOME)}
-          />
-          <Heading
-            aria-hidden={ariaHidden}
-            onClick={() => router.push(ROUTES.HOME)}
-            className={`flex text-nowrap transform hover:cursor-pointer ${
-              open ? 'opacity-100 block' : 'opacity-0 hidden'
-            }`}
+        <SidebarHeader
+          ref={headerRef}
+          tabIndex={-1}
+          className="flex items-center justify-center sticky top-0 z-10 w-full h-16 bg-background/95 shadow backdrop-blur supports-[backdrop-filter]:bg-background/60 dark:shadow-secondary outline-none"
+        >
+          <Link
+            href={ROUTES.HOME}
+            aria-label={t('app.name')}
+            className="flex items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
           >
-            {t('app.name')}
-          </Heading>
+            <SwissTools className="size-8 [[data-state=expanded]_&]:hidden [[data-mobile=true]_&]:hidden hover:cursor-pointer" />
+            <Heading
+              aria-hidden={ariaHidden}
+              className={`flex text-nowrap transform hover:cursor-pointer ${
+                open ? 'opacity-100 block' : 'opacity-0 hidden'
+              }`}
+            >
+              {t('app.name')}
+            </Heading>
+          </Link>
         </SidebarHeader>
         <SidebarContent
+          ref={rovingContainerRef}
           className={cn('py-2 overflow-x-hidden', customScrollbarCss)}
+          {...rovingProps}
           onDragOver={handleContentDragOver}
           onDragLeave={handleContentDragLeave}
           onDrop={handleContentDrop}

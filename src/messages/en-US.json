@@ -316,6 +316,21 @@
 
   "selector.placeholder": "Select {type}",
 
+  "shortcuts.action.commandPalette": "Open command palette",
+  "shortcuts.action.help": "Open keyboard shortcuts",
+  "shortcuts.action.sidebarExpand": "Expand/collapse group or focus favorite",
+  "shortcuts.action.sidebarHomeEnd": "Jump to first/last sidebar item",
+  "shortcuts.action.sidebarMove": "Move between categories & tools",
+  "shortcuts.action.spatialHorizontal": "Jump between Input, Actions, and Output",
+  "shortcuts.action.spatialVertical": "Jump between header & textarea",
+  "shortcuts.action.toggleSidebar": "Toggle sidebar",
+  "shortcuts.action.toolbarMove": "Move within action toolbar",
+  "shortcuts.description": "Navigate the sidebar, switch panels, and trigger actions faster using the keyboard.",
+  "shortcuts.section.general": "General",
+  "shortcuts.section.sidebar": "Sidebar",
+  "shortcuts.section.workspace": "Converter Workspace",
+  "shortcuts.title": "Keyboard Shortcuts",
+
   "speedConverter.description": "Convert speeds between meters per second, kilometers per hour, miles per hour, knots, and more.",
   "speedConverter.fromPlaceholder": "Enter speed in {from}",
   "speedConverter.meta.description": "Easily convert speeds between meters per second, kilometers per hour, miles per hour, knots, and more. Supports single or multiple input values.",

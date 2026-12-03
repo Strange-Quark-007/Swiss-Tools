@@ -104,6 +104,19 @@ describe('ConverterActions', () => {
     expect(mockTrackEvent).toHaveBeenCalledWith(GA_EVENTS.AUTO_UNCHECK);
   });
 
+  it('should toggle auto mode when Enter is pressed on the checkbox', () => {
+    render(<ConverterActions auto={false} setAuto={mockSetAuto} onConvert={mockOnConvert} onReset={mockOnReset} />);
+
+    const checkbox = screen.getByRole('checkbox');
+    fireEvent.keyDown(checkbox, { key: 'a' });
+    expect(mockSetAuto).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(checkbox, { key: 'Enter' });
+
+    expect(mockSetAuto).toHaveBeenCalledWith(true);
+    expect(mockTrackEvent).toHaveBeenCalledWith(GA_EVENTS.AUTO_CHECK);
+  });
+
   it('should trigger onConvert when convert button is clicked', () => {
     render(<ConverterActions auto={false} setAuto={mockSetAuto} onConvert={mockOnConvert} onReset={mockOnReset} />);
 

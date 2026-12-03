@@ -1,7 +1,8 @@
 'use client';
 
-import { FlaskConical, Settings, Sliders } from 'lucide-react';
+import { FlaskConical, Keyboard, Settings, Sliders } from 'lucide-react';
 import Link from 'next/link';
+import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import {
@@ -15,12 +16,28 @@ import { useT } from '@/i18n/utils';
 
 import { ButtonWithTooltip } from '../common/button-with-tooltip';
 
+import { KeyboardShortcutsDialog } from './keyboard-shortcuts-dialog';
+
 export function AppNavbarMenu() {
   const { t } = useT();
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   return (
     <>
       <div className="hidden md:flex items-center gap-2">
+        <ButtonWithTooltip
+          disableTracking
+          type="button"
+          size="icon"
+          variant="ghost"
+          tooltip={`${t('shortcuts.title')} (?)`}
+          ariaLabel={t('shortcuts.title')}
+          className="relative rounded-full bg-background items-center"
+          onClick={() => setShortcutsOpen(true)}
+        >
+          <Keyboard className="size-5" />
+          <span className="sr-only">{t('shortcuts.title')}</span>
+        </ButtonWithTooltip>
         <ButtonWithTooltip
           asChild
           disableTracking
@@ -94,9 +111,17 @@ export function AppNavbarMenu() {
                 </Badge>
               </Link>
             </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() => setShortcutsOpen(true)}
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <Keyboard className="size-4 text-muted-foreground" />
+              <span>{t('shortcuts.title')}</span>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </>
   );
 }

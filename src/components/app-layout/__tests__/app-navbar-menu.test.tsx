@@ -47,5 +47,16 @@ describe('AppNavbarMenu', () => {
     expect(labsMenuItem).toBeDefined();
     expect(labsMenuItem.getAttribute('href')).toBe(ROUTES.LABS);
     expect(screen.getByText(testT('label.experimental'))).toBeDefined();
+
+    const shortcutsMenuItem = screen.getByRole('menuitem', { name: testT('shortcuts.title') });
+    fireEvent.click(shortcutsMenuItem);
+    expect(screen.getByRole('dialog')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    const shortcutsButton = screen.getByRole('button', { name: testT('shortcuts.title') });
+    fireEvent.click(shortcutsButton);
+    expect(screen.getByRole('dialog')).toBeDefined();
   });
 });

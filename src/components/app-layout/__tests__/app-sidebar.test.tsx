@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
 import { AppModuleGroupId } from '@/constants/app-modules';
@@ -55,7 +55,6 @@ vi.mock('@/components/sidebar/category-list', () => ({
 }));
 
 describe('AppSidebar', () => {
-  const mockPush = vi.fn();
   const mockTrackEvent = vi.fn();
 
   let rafCallbacks: Map<number, FrameRequestCallback>;
@@ -127,7 +126,6 @@ describe('AppSidebar', () => {
     vi.clearAllMocks();
     vi.mocked(useTrackEvent).mockReturnValue(mockTrackEvent);
     mockUseSidebar.mockReturnValue({ open: true, setOpen: mockSetOpen });
-    (useRouter as Mock).mockReturnValue({ push: mockPush });
     (usePathname as Mock).mockReturnValue(ROUTES.DASHBOARD);
     (useIsMobile as Mock).mockReturnValue(false);
     (useFavorites as Mock).mockReturnValue({
@@ -169,21 +167,36 @@ describe('AppSidebar', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('should render sidebar header and logo on dashboard route and navigate home on click', () => {
+  it('should render sidebar header and logo inside a home link on dashboard route', () => {
     (usePathname as Mock).mockReturnValue(ROUTES.DASHBOARD);
     render(<AppSidebar />);
 
+    const homeLink = screen.getByRole('link', { name: testT('app.name') });
+    expect(homeLink.getAttribute('href')).toBe(ROUTES.HOME);
+
     const appTitle = screen.getByText(testT('app.name'));
-    expect(appTitle).toBeDefined();
+    expect(homeLink.contains(appTitle)).toBe(true);
 
-    fireEvent.click(appTitle);
-    expect(mockPush).toHaveBeenCalledWith(ROUTES.HOME);
-
-    // Click SwissTools logo icon
     const logoSvg = document.querySelector('svg');
-    expect(logoSvg).toBeDefined();
-    fireEvent.click(logoSvg!);
-    expect(mockPush).toHaveBeenCalledWith(ROUTES.HOME);
+    expect(logoSvg).not.toBeNull();
+    expect(homeLink.contains(logoSvg!)).toBe(true);
+  });
+
+  it('should focus sidebar header when transitioning from a no-sidebar route to a sidebar route', () => {
+    (usePathname as Mock).mockReturnValue(ROUTES.HOME);
+    const { rerender } = render(<AppSidebar />);
+
+    (usePathname as Mock).mockReturnValue(ROUTES.DASHBOARD);
+    rerender(<AppSidebar />);
+
+    const header = screen.getByTestId('sidebar-header');
+    expect(document.activeElement).toBe(header);
+
+    header.blur();
+    (usePathname as Mock).mockReturnValue(ROUTES.NUMBER_CONVERTER);
+    rerender(<AppSidebar />);
+
+    expect(document.activeElement).not.toBe(header);
   });
 
   it('should handle collapsed sidebar when open is false and non-dashboard route', () => {

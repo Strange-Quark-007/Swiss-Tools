@@ -384,3 +384,22 @@ Magic Drop (an experimental Labs feature) enables cross-module transfers, but di
 Declare ingestion on the store as a first-class contract: `Ingestible { ingest(data: string): void }`.
 
 While Magic Drop is the primary consumer today, decoupling `Ingestible` from the experiment keeps core stores experiment-agnostic. The target list is derived directly from the type system: `BaseConverterState` carries the contract, standalone stores map `ingest` onto their own input state, and `MAGIC_DROP_TARGET_ROUTES` uses `defineExhaustiveSet<IngestibleRoute>()` to fail the build when a capable route is omitted or an incapable one is listed.
+
+---
+
+## ADR-011: Roving `tabIndex` and `Alt + Arrow` Spatial Navigation
+
+- **PR:** Pending
+- **Affected Files:** `src/keyboard-navigation/dom.ts`, `src/keyboard-navigation/use-roving-focus.ts`, `src/keyboard-navigation/use-spatial-navigation.ts`, `src/components/app-layout/app-sidebar.tsx`, `src/components/sidebar/category-list.tsx`, `src/components/app-converter/panel-actions.tsx`, `src/components/app-converter/converter-actions.tsx`, `src/components/app-converter/converter-panel.tsx`, `src/components/content-layout/split-view.tsx`
+
+### Context
+
+`Tab`-only navigation had two bottlenecks: navigating from a `ROUTES_WITHOUT_SIDEBAR` route stranded focus in `<main>` while `CategoryItem` wrapped a `<div>` (making modules non-tabbable), and exposing every sidebar and toolbar control as a `Tab` stop created excessive tabbing. Unmodified arrow keys also cannot be hijacked in `<main>` without breaking `<textarea>`, `<input>`, and `<Select>` navigation.
+
+### Decision
+
+Centralize keyboard navigation in `src/keyboard-navigation/` with two hooks:
+
+- **`useRovingFocus`:** Collapses composite groups (`AppSidebar`, `PanelActions`, `ConverterActions`) to a single `Tab` stop and moves focus via arrow keys (`Home`/`End` supported), skipping `disabled`, hidden, and `aria-hidden="true"` controls.
+- **`useSpatialNavigation`:** Uses `Alt + Arrow` to jump between `ConverterPanel` header/textarea (vertical) and `SplitView` regions (horizontal) without conflicting with text editing or dropdowns.
+- **Native buttons & route handoff:** `CategoryItem` separates `SidebarMenuButton` and the favorite `<Button>` into sibling native `<button>` elements, and `AppSidebar` focuses `SidebarHeader` when transitioning from a no-sidebar route.

@@ -89,10 +89,32 @@ describe('Sidebar CategoryList and Category components', () => {
       expect(screen.getByText('Number Converter')).toBeDefined();
       expect(screen.getByText('NEW')).toBeDefined();
 
-      const itemButton = screen.getByText('Number Converter');
+      const itemButton = screen.getByRole('button', { name: /^Number Converter/ });
+      expect(itemButton.tagName).toBe('BUTTON');
       fireEvent.click(itemButton);
 
       expect(mockNavigate).toHaveBeenCalledWith(ROUTES.NUMBER_CONVERTER);
+    });
+
+    it('should render module and favorite action as separate tabbable buttons', () => {
+      render(
+        <SidebarProvider>
+          <CategoryItem
+            groupId={AppModuleGroupId.CONVERTERS}
+            id={ROUTES.NUMBER_CONVERTER}
+            name="Number Converter"
+            description="Convert numbers between bases"
+            icon={Binary}
+          />
+        </SidebarProvider>
+      );
+
+      const moduleButton = screen.getByRole('button', { name: 'Number Converter' });
+      const favButton = screen.getByRole('button', { name: `${testT('label.addFavorite')} Number Converter` });
+
+      expect(moduleButton.tagName).toBe('BUTTON');
+      expect(favButton.tagName).toBe('BUTTON');
+      expect(moduleButton.contains(favButton)).toBe(false);
     });
 
     it('should add item to favorites when star button clicked on un-favorited item', () => {

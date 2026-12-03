@@ -42,12 +42,20 @@ describe('ModulesList dashboard component', () => {
     const firstGroup = appModules(testT)[0];
     const firstGroupItem = firstGroup.items[0];
 
-    const card = screen.getByText(firstGroupItem.name).closest('[data-slot="item"]');
-    expect(card).not.toBeNull();
+    const cardButton = screen.getByRole('button', { name: firstGroupItem.name });
+    expect(cardButton.tagName).toBe('BUTTON');
 
-    fireEvent.click(card!);
+    fireEvent.click(cardButton);
 
     expect(mockNavigate).toHaveBeenCalledWith(firstGroupItem.id);
+  });
+
+  it('should render favorite actions as native tabbable buttons', () => {
+    render(<ModulesList />);
+
+    const addFavButtons = screen.getAllByRole('button', { name: testT('label.addFavorite') });
+    expect(addFavButtons.length).toBeGreaterThan(0);
+    expect(addFavButtons[0].tagName).toBe('BUTTON');
   });
 
   it('should add a module to favorites when clicking favorite button on non-favorite item', () => {

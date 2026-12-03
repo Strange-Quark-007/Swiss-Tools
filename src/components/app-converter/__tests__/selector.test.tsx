@@ -16,6 +16,7 @@ vi.mock('@/components/ui/select', async () => {
   return {
     ...actual,
     Select: ({ onValueChange, value, children, ...props }: React.ComponentProps<typeof actual.Select>) => (
+      // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
       <div data-testid="mock-select-container" onClick={() => onValueChange?.(value as string)}>
         <actual.Select onValueChange={onValueChange} value={value} {...props}>
           {children}

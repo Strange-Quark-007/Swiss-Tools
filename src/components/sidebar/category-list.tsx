@@ -126,50 +126,56 @@ export const CategoryItem = ({ groupId, id, icon: Icon, name, tooltip, tag }: Ty
       onDrop={handleDrop}
     >
       <SidebarMenuButton
-        asChild
         type="button"
-        className={cn('hover:cursor-pointer', isDragOver && 'ring-2 ring-primary bg-primary/15 text-primary')}
+        aria-current={isSelected ? 'page' : undefined}
+        className={cn(
+          'hover:cursor-pointer group-hover/menu-hover:bg-sidebar-accent group-hover/menu-hover:text-sidebar-accent-foreground',
+          !hideFavorite && 'pr-8',
+          isDragOver && 'ring-2 ring-primary bg-primary/15 text-primary'
+        )}
         isActive={isSelected}
         tooltip={tooltip || name}
         onClick={() => navigate(id)}
       >
-        <div>
-          <Icon />
-          <span className="flex min-w-0 flex-1 items-center">
-            <Text className="truncate" aria-label={name}>
-              {name}
-            </Text>
-            {tag && (
-              <Badge
-                variant="ghost"
-                className="shrink-0 tracking-wide font-[system-ui,sans-serif] text-sky-600 dark:text-sky-400 dark:font-light px-1.5 -mt-3"
-              >
-                {tag}
-              </Badge>
-            )}
-          </span>
-          {!hideFavorite && (
-            <Button
-              asChild
+        <Icon />
+        <span className="flex min-w-0 flex-1 items-center">
+          <Text className="truncate" aria-label={name}>
+            {name}
+          </Text>
+          {tag && (
+            <Badge
               variant="ghost"
-              className="p-0"
-              eventName={isFavorite ? GA_EVENTS.FAV_REMOVE : GA_EVENTS.FAV_ADD}
-              eventParams={{ name }}
-              aria-label={`${isFavorite ? t('label.removeFavorite') : t('label.addFavorite')} ${name}`}
-              onClick={handleFavorite}
+              className="shrink-0 tracking-wide font-[system-ui,sans-serif] text-sky-600 dark:text-sky-400 dark:font-light px-1.5 -mt-3"
             >
-              <Star
-                className={cn(
-                  'ml-auto shrink-0 hover:fill-amber-400/50',
-                  groupId !== AppModuleGroupId.FAVORITES &&
-                    'md:opacity-0 group-hover/menu-hover:opacity-100 group-focus-within/menu-hover:opacity-100',
-                  isFavorite && 'fill-amber-400 text-amber-400'
-                )}
-              />
-            </Button>
+              {tag}
+            </Badge>
           )}
-        </div>
+        </span>
       </SidebarMenuButton>
+      {!hideFavorite && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          data-roving-secondary="true"
+          className={cn(
+            'group/fav absolute right-1.5 top-1/2 -translate-y-1/2 size-5 rounded-sm p-0 hover:bg-transparent dark:hover:bg-transparent group-data-[collapsible=icon]:hidden',
+            groupId !== AppModuleGroupId.FAVORITES &&
+              'md:opacity-0 group-hover/menu-hover:opacity-100 group-has-[:focus-visible]/menu-hover:opacity-100'
+          )}
+          eventName={isFavorite ? GA_EVENTS.FAV_REMOVE : GA_EVENTS.FAV_ADD}
+          eventParams={{ name }}
+          aria-label={`${isFavorite ? t('label.removeFavorite') : t('label.addFavorite')} ${name}`}
+          onClick={handleFavorite}
+        >
+          <Star
+            className={cn(
+              'size-4 shrink-0 group-hover/fav:fill-amber-400/50',
+              isFavorite && 'fill-amber-400 text-amber-400'
+            )}
+          />
+        </Button>
+      )}
     </SidebarMenuItem>
   );
 };
