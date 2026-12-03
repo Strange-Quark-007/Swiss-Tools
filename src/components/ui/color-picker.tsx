@@ -141,10 +141,7 @@ export const ColorPickerSelection = memo(({ className, ...props }: ColorPickerSe
 
   const updateFromPointer = useCallback(
     (event: PointerEvent) => {
-      if (!containerRef.current) {
-        return;
-      }
-      const rect = containerRef.current.getBoundingClientRect();
+      const rect = containerRef.current!.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
       const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
       setPositionX(x);
@@ -160,12 +157,9 @@ export const ColorPickerSelection = memo(({ className, ...props }: ColorPickerSe
 
   const handlePointerMove = useCallback(
     (event: PointerEvent) => {
-      if (!isDragging) {
-        return;
-      }
       updateFromPointer(event);
     },
-    [isDragging, updateFromPointer]
+    [updateFromPointer]
   );
 
   useEffect(() => {
