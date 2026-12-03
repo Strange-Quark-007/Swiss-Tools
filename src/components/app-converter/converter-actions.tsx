@@ -5,6 +5,7 @@ import { FlexContainer } from '@/components/content-layout/flex-container';
 import { GA_EVENTS } from '@/constants/ga-events';
 import { useTrackEvent } from '@/hooks/use-ga-events';
 import { useT } from '@/i18n/utils';
+import { useRovingFocus } from '@/keyboard-navigation/use-roving-focus';
 
 import { ButtonWithTooltip } from '../common/button-with-tooltip';
 import { Checkbox, type CheckedState } from '../ui/checkbox';
@@ -26,6 +27,10 @@ export const ConverterActions = ({ auto, disableSwap, setAuto, onConvert, onSwap
   const trackEvent = useTrackEvent();
 
   const [isPending, startTransition] = useTransition();
+  const { containerRef, rovingProps } = useRovingFocus<HTMLDivElement>({
+    orientation: 'vertical',
+    syncKey: `${auto}:${disableSwap}:${isPending}`,
+  });
 
   const handleCheckedChange = (checked: CheckedState) => {
     setAuto(!!checked);
@@ -40,16 +45,24 @@ export const ConverterActions = ({ auto, disableSwap, setAuto, onConvert, onSwap
 
   return (
     <FlexContainer
+      ref={containerRef}
       direction="row"
       id="converter-actions"
       className="w-full lg:w-10 lg:mt-13 items-center justify-center gap-8 lg:flex-col min-h-fit"
+      {...rovingProps}
     >
       <div className="flex lg:flex-col items-center justify-center gap-1.5">
         <Checkbox
           id="auto-checkbox"
-          className="hover:cursor-pointer"
+          className="hover:cursor-pointer focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
           checked={auto}
           onCheckedChange={handleCheckedChange}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleCheckedChange(!auto);
+            }
+          }}
         />
         <Label htmlFor="auto-checkbox" className="text-sm cursor-pointer">
           {t('label.auto')}

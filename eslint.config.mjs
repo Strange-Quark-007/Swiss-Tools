@@ -7,6 +7,8 @@ import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
 
+const jsxA11yPlugin = nextVitals.find((config) => config.plugins?.['jsx-a11y'])?.plugins?.['jsx-a11y'];
+
 const eslintConfig = [
   eslint.configs.recommended,
   ...nextVitals,
@@ -17,6 +19,7 @@ const eslintConfig = [
     plugins: {
       '@typescript-eslint': tseslint.plugin,
       'import-x': importPlugin,
+      ...(jsxA11yPlugin ? { 'jsx-a11y': jsxA11yPlugin } : {}),
       lodash: lodashPlugin,
       'unused-imports': unusedImports,
     },
@@ -50,6 +53,9 @@ const eslintConfig = [
         },
       ],
       'import/order': 'off',
+      'jsx-a11y/click-events-have-key-events': 'error',
+      'jsx-a11y/interactive-supports-focus': 'error',
+      'jsx-a11y/no-static-element-interactions': ['error', { handlers: ['onClick', 'onMouseDown', 'onMouseUp'] }],
       'lodash/import-scope': ['error', 'method'],
       'sort-imports': [
         'error',

@@ -32,33 +32,42 @@ const ModuleCard = ({ id, icon: Icon, name, description }: Types.AppModuleItem) 
   return (
     <Item
       variant="muted"
-      className="flex min-h-25 rounded-xl border-2 border-accent shadow-sm dark:shadow-secondary hover:shadow-md hover:border-accent-foreground/30 cursor-pointer transition-all"
-      onClick={() => navigate(id)}
+      className="relative flex min-h-25 rounded-xl border-2 border-accent shadow-sm dark:shadow-secondary hover:shadow-md hover:border-accent-foreground/30 transition-all"
     >
-      <ItemMedia
-        variant="icon"
-        className="flex size-10 bg-muted-foreground/15 group-has-[[data-slot=item-description]]/item:self-center"
+      <button
+        type="button"
+        aria-label={name}
+        onClick={() => navigate(id)}
+        className="flex min-w-0 flex-1 items-center gap-4 text-left cursor-pointer outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
       >
-        <Icon className="size-5" />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>{name}</ItemTitle>
-        <ItemDescription>{description}</ItemDescription>
-      </ItemContent>
-      <ItemActions>
+        <ItemMedia
+          variant="icon"
+          className="flex size-10 bg-muted-foreground/15 group-has-[[data-slot=item-description]]/item:self-center"
+        >
+          <Icon className="size-5" />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>{name}</ItemTitle>
+          <ItemDescription>{description}</ItemDescription>
+        </ItemContent>
+      </button>
+      <ItemActions className="relative z-10">
         <Button
+          type="button"
           eventName={isFavorite ? GA_EVENTS.FAV_REMOVE : GA_EVENTS.FAV_ADD}
           eventParams={{ name }}
-          asChild
           size="icon"
           variant="ghost"
-          className="size-5"
+          className="group/fav size-5 rounded-sm hover:bg-transparent dark:hover:bg-transparent"
           onClick={handleFavorite}
           aria-label={isFavorite ? t('label.removeFavorite') : t('label.addFavorite')}
         >
           <Star
             className={cn(
-              isFavorite ? 'fill-accent-foreground hover:fill-accent-foreground/15' : 'hover:fill-primary/75'
+              'size-5',
+              isFavorite
+                ? 'fill-accent-foreground group-hover/fav:fill-accent-foreground/15'
+                : 'group-hover/fav:fill-primary/75'
             )}
           />
         </Button>

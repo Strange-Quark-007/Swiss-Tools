@@ -14,6 +14,7 @@ For **Architecture Decision Records (ADRs)**, including design rationale, constr
 - **Typed configuration:** Objects like `BASES`, `DATA_FORMATS`, `CODECS`, `HASHING_ALGOS` define valid module options.
 - **Enums & Constants:** `SEARCH_PARAM_KEYS`, `MIME_TYPE`, `ROUTES`, `SCHEMA_TYPE`, `APPLICATION_CATEGORY`, `DEFAULT_APP_KEYWORDS`, `GA_EVENTS` enforce consistent key, file type, route, SEO, and analytics usage; stored under `src/constants/common.ts`, `src/constants/routes.ts`, `src/constants/seo.ts`, and `src/constants/ga-events.ts`.
 - **Shared action patterns:** `ConverterActions` and `PanelActions` provide standard behavior across modules.
+- **Keyboard navigation:** `src/keyboard-navigation/` provides roving `tabIndex` (`useRovingFocus`) and `Alt + Arrow` spatial jumping (`useSpatialNavigation`) across the sidebar and converter panels.
 - **Typography:** Core typography components (`Text`, `Heading`, `Paragraph`) ensure consistent text styling across modules.
 - **Organized types:** All type definitions are structured under `src/types/` with folders for panels, actions, and module configurations.
 - **Internationalization:** Built with `next-intl` for multi-language support, with translation utilities in `src/i18n/` and message files in `src/messages/`.
@@ -145,6 +146,16 @@ Magic Drop is an experimental cross-module data transfer workflow: drag panel da
 - **ConverterActions:** convert, swap, reset, auto mode.
 - **PanelActions:** magic drop (Labs, opt out per panel with `supportsMagicDrop={false}`), copy, upload, clear, download, sample data.
 
+### Keyboard Navigation
+
+- **Sidebar focus handoff:** `AppSidebar` focuses `SidebarHeader` when transitioning from a `ROUTES_WITHOUT_SIDEBAR` route (e.g., `/`) to a sidebar route so `Tab` starts in the sidebar rather than remaining stranded in `<main>`.
+- **Roving `tabIndex` (`useRovingFocus`):** Collapses composite button groups into a single `Tab` stop and moves focus via arrow keys (`Home`/`End` supported):
+  - `AppSidebar` (`vertical`): `↑` / `↓` across visible category triggers and module buttons; `←` / `→` to collapse/expand categories or move between a module button and its favorite star button.
+  - `PanelActions` (`horizontal`) & `ConverterActions` (`vertical`): arrow keys move across enabled toolbar controls.
+- **Spatial jumping (`useSpatialNavigation`):** Uses `Alt + Arrow` so text editing and `<Select>` arrow navigation remain untouched:
+  - `ConverterPanel` (`vertical`): `Alt + ↑` / `Alt + ↓` jumps between the selector/actions header and the textarea.
+  - `SplitView` (`horizontal`): `Alt + ←` / `Alt + →` jumps across left, center, and right regions.
+
 ### State & Memory Management
 
 - Each module maintains its own **Zustand store** for isolated state.
@@ -227,6 +238,7 @@ src/
 ├─ features/            # Self-contained modules (see "Modules")
 ├─ hooks/               # Reusable hooks (URL params, debouncing, favourites, file upload, etc.)
 ├─ i18n/                # Internationalization utilities (getT/useT, with next-intl rich text)
+├─ keyboard-navigation/ # Roving focus, Alt+Arrow spatial navigation, and DOM focus helpers
 ├─ labs/                # Labs page and experiment toggles
 ├─ landing/             # Landing page components (hero, why-this-toolkit, etc.)
 ├─ lib/                 # Utility functions and helpers
