@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { useDataSizeConverterStore } from './data-size-converter-store';
 import { bulkConvertDataSize, DATA_SIZES, DataSizeType } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: DataSizeType;

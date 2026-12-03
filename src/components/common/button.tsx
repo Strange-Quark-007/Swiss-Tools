@@ -1,7 +1,8 @@
 import { ButtonProps } from '@/types/button';
 
-import { withGATracking } from './with-ga-tracking';
 import { BaseButton } from '../ui/button';
+
+import { withGATracking } from './with-ga-tracking';
 
 const TrackedButton = withGATracking(BaseButton);
 

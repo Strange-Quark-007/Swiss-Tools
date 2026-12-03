@@ -1,8 +1,9 @@
 'use client';
 
+import { BaseUnitConverter } from '../shared/base-unit-converter';
+
 import { usePowerConverterStore } from './power-converter-store';
 import { bulkConvertPower, POWERS, PowerType } from './utils';
-import { BaseUnitConverter } from '../shared/base-unit-converter';
 
 interface Props {
   from: PowerType;
