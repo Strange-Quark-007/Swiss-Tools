@@ -9,6 +9,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  agentRules: false,
   experimental: {
     globalNotFound: true,
     turbopackFileSystemCacheForDev: true,
