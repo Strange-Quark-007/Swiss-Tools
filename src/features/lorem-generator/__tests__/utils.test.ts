@@ -46,7 +46,7 @@ describe('lorem-generator utils', () => {
     it('should generate requested number of words', () => {
       const res = generateLorem(LOREM.word.value, 5, testT);
       expect(res.error).toBeUndefined();
-      expect(res.result).toBeTruthy();
+      expect(res.result).toBeDefined();
       const words = res.result.trim().split(/\s+/);
       expect(words).toHaveLength(5);
     });
@@ -54,7 +54,7 @@ describe('lorem-generator utils', () => {
     it('should generate requested number of sentences', () => {
       const res = generateLorem(LOREM.sentence.value, 3, testT);
       expect(res.error).toBeUndefined();
-      expect(res.result).toBeTruthy();
+      expect(res.result).toBeDefined();
       // lorem-ipsum separates sentences with a space or period
       expect(res.result.endsWith('.')).toBe(true);
     });
@@ -62,7 +62,7 @@ describe('lorem-generator utils', () => {
     it('should generate requested number of paragraphs joined by double newlines', () => {
       const res = generateLorem(LOREM.paragraph.value, 3, testT);
       expect(res.error).toBeUndefined();
-      expect(res.result).toBeTruthy();
+      expect(res.result).toBeDefined();
       const paragraphs = res.result.split('\n\n');
       expect(paragraphs).toHaveLength(3);
     });

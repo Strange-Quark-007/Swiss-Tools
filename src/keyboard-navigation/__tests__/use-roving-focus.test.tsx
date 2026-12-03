@@ -214,6 +214,7 @@ describe('useRovingFocus', () => {
     // ArrowLeft from secondary when primary is disabled does not focus disabled primary
     const DisabledRowFixture = () => {
       const { containerRef, rovingProps } = useRovingFocus<HTMLDivElement>({
+        itemSelector: '[data-roving-primary="true"]',
         secondarySelector: '[data-roving-secondary="true"]',
         rowSelector: '[data-sidebar="menu-item"]',
       });
@@ -221,11 +222,16 @@ describe('useRovingFocus', () => {
       return (
         <div ref={containerRef} data-testid="disabled-row" {...rovingProps}>
           <div data-sidebar="menu-item">
-            <button type="button" disabled>
+            <button type="button" data-roving-primary="true" disabled>
               Disabled Primary
             </button>
             <button type="button" data-roving-secondary="true">
               Active Secondary
+            </button>
+          </div>
+          <div data-sidebar="menu-item">
+            <button type="button" data-roving-primary="true">
+              Enabled Primary
             </button>
           </div>
         </div>
@@ -235,9 +241,13 @@ describe('useRovingFocus', () => {
     render(<DisabledRowFixture />);
     const disabledRowContainer = screen.getByTestId('disabled-row');
     const activeSecondary = screen.getByRole('button', { name: 'Active Secondary' });
+    const enabledPrimary = screen.getByRole('button', { name: 'Enabled Primary' });
     activeSecondary.focus();
     fireEvent.keyDown(disabledRowContainer, { key: 'ArrowLeft' });
     expect(document.activeElement).toBe(activeSecondary);
+
+    fireEvent.keyDown(disabledRowContainer, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(enabledPrimary);
 
     // Default vertical options without row/group selectors
     const DefaultVerticalFixture = () => {
