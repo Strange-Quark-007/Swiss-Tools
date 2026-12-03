@@ -130,10 +130,12 @@ export default async function RootLayout({ children }: Props) {
                   <RegisterStores />
                   <GAPageViewTracker />
                   <ToasterProvider />
-                  <main id="main-content" tabIndex={-1} className="flex flex-col w-full min-h-screen outline-none">
+                  <div className="flex flex-col w-full min-h-screen">
                     <AppNavbar title={title} />
-                    {children}
-                  </main>
+                    <main id="main-content" tabIndex={-1} className="flex flex-col flex-1 w-full outline-none">
+                      {children}
+                    </main>
+                  </div>
                 </AppCommandProvider>
               </SidebarProvider>
             </ThemeProvider>
