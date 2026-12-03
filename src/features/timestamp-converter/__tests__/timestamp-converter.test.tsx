@@ -2,10 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE, SEARCH_PARAM_KEYS } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
-import { useFileUpload } from '@/hooks/use-file-upload';
 import { useBatchUrlSearchParams } from '@/hooks/use-search-params';
 import { testT } from '@/test-helpers/i18n';
+import { mockBatchSetSearchParams, mockDownloadFile, mockOpenFileDialog } from '@/test-helpers/mocks';
 
 import { TimestampConverter } from '../timestamp-converter';
 import { useTimestampConverterStore } from '../timestamp-converter-store';
@@ -21,22 +20,11 @@ vi.mock('../current-time-ticker', () => ({
 }));
 
 describe('TimestampConverter', () => {
-  const mockBatchSetSearchParams = vi.fn();
-  const mockDownloadFile = vi.fn();
-  const mockOpenFileDialog = vi.fn();
-  const mockHandleFileChange = vi.fn();
-
   beforeEach(() => {
     vi.clearAllMocks();
     useTimestampConverterStore.getState().reset();
 
     vi.mocked(useBatchUrlSearchParams).mockReturnValue(mockBatchSetSearchParams);
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
-    vi.mocked(useFileUpload).mockReturnValue({
-      fileInputRef: { current: null },
-      handleFileChange: mockHandleFileChange,
-      openFileDialog: mockOpenFileDialog,
-    });
   });
 
   it('should initialize and synchronize from and to props into store', () => {

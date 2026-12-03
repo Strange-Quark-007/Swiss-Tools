@@ -2,10 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE, SEARCH_PARAM_KEYS } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
-import { useFileUpload } from '@/hooks/use-file-upload';
 import { useBatchUrlSearchParams } from '@/hooks/use-search-params';
 import { testT } from '@/test-helpers/i18n';
+import { mockBatchSetSearchParams, mockDownloadFile, mockOpenFileDialog } from '@/test-helpers/mocks';
 import { BaseConverterState } from '@/types/base-state';
 import { Option } from '@/types/selector';
 
@@ -17,11 +16,6 @@ vi.mock('@/hooks/use-search-params', () => ({
 }));
 
 describe('BaseUnitConverter', () => {
-  const mockBatchSetSearchParams = vi.fn();
-  const mockDownloadFile = vi.fn();
-  const mockOpenFileUpload = vi.fn();
-  const mockHandleFileChange = vi.fn();
-
   const mockSetAuto = vi.fn();
   const mockSetFrom = vi.fn();
   const mockSetTo = vi.fn();
@@ -69,12 +63,6 @@ describe('BaseUnitConverter', () => {
     };
 
     vi.mocked(useBatchUrlSearchParams).mockReturnValue(mockBatchSetSearchParams);
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
-    vi.mocked(useFileUpload).mockReturnValue({
-      fileInputRef: { current: null },
-      handleFileChange: mockHandleFileChange,
-      openFileDialog: mockOpenFileUpload,
-    });
   });
 
   const renderConverter = (propsOverrides = {}) =>
@@ -204,7 +192,7 @@ describe('BaseUnitConverter', () => {
 
     const uploadBtn = screen.getByRole('button', { name: testT('label.upload') });
     fireEvent.click(uploadBtn);
-    expect(mockOpenFileUpload).toHaveBeenCalled();
+    expect(mockOpenFileDialog).toHaveBeenCalled();
   });
 
   it('should reset store on unmount and on reset button click', () => {

@@ -67,8 +67,8 @@ vi.mock('@/components/providers/ga-page-view-tracker', () => ({
   GAPageViewTracker: () => <div data-testid="ga-tracker" />,
 }));
 
-vi.mock('@/components/ui/sonner', () => ({
-  Toaster: () => <div data-testid="toaster" />,
+vi.mock('@/components/providers/toaster-provider', () => ({
+  ToasterProvider: () => <div data-testid="toaster" />,
 }));
 
 describe('RootLayout (app/layout.tsx)', () => {

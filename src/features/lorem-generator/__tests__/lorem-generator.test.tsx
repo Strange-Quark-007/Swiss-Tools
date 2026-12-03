@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
 import { testT } from '@/test-helpers/i18n';
+import { mockDownloadFile } from '@/test-helpers/mocks';
 
 import { LoremGenerator } from '../lorem-generator';
 import { useLoremGeneratorStore } from '../lorem-generator-store';
@@ -14,12 +14,9 @@ vi.mock('@/hooks/use-search-params', () => ({
 }));
 
 describe('LoremGenerator', () => {
-  const mockDownloadFile = vi.fn();
-
   beforeEach(() => {
     vi.clearAllMocks();
     useLoremGeneratorStore.getState().reset();
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
   });
 
   it('should generate lorem text and update output on mount', async () => {

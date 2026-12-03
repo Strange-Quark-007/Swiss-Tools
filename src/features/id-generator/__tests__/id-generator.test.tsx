@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
 import { testT } from '@/test-helpers/i18n';
+import { mockDownloadFile } from '@/test-helpers/mocks';
 
 import { IdGenerator } from '../id-generator';
 import { useIdGeneratorStore } from '../id-generator-store';
@@ -14,12 +14,9 @@ vi.mock('@/hooks/use-search-params', () => ({
 }));
 
 describe('IdGenerator', () => {
-  const mockDownloadFile = vi.fn();
-
   beforeEach(() => {
     vi.clearAllMocks();
     useIdGeneratorStore.getState().reset();
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
   });
 
   it('should generate IDs and update output on mount', async () => {

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, vi } from 'vitest';
 
 import { resetAppStore } from './app-store';
 import { testRichT, testT } from './i18n';
+import { mockDownloadFile, mockHandleFileChange, mockOpenFileDialog, resetSharedMocks } from './mocks';
 import { resetPreferencesStore } from './preferences-store';
 
 // ---------------------------------------------------------------------------
@@ -15,6 +16,7 @@ beforeEach(() => {
   localStorage.clear();
   resetAppStore();
   resetPreferencesStore();
+  resetSharedMocks();
 });
 
 afterEach(() => {
@@ -132,14 +134,14 @@ vi.mock('@/hooks/use-ga-events', () => ({
 }));
 
 vi.mock('@/hooks/use-download-file', () => ({
-  useDownloadFile: vi.fn(() => vi.fn()),
+  useDownloadFile: vi.fn(() => mockDownloadFile),
 }));
 
 vi.mock('@/hooks/use-file-upload', () => ({
   useFileUpload: vi.fn(() => ({
     fileInputRef: { current: null },
-    handleFileChange: vi.fn(),
-    openFileDialog: vi.fn(),
+    handleFileChange: mockHandleFileChange,
+    openFileDialog: mockOpenFileDialog,
   })),
 }));
 

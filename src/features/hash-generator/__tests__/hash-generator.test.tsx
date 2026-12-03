@@ -2,9 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
-import { useFileUpload } from '@/hooks/use-file-upload';
 import { testT } from '@/test-helpers/i18n';
+import { mockDownloadFile, mockOpenFileDialog } from '@/test-helpers/mocks';
 
 import { HashGenerator } from '../hash-generator';
 import { useHashGeneratorStore } from '../hash-generator-store';
@@ -15,20 +14,9 @@ vi.mock('@/hooks/use-search-params', () => ({
 }));
 
 describe('HashGenerator', () => {
-  const mockDownloadFile = vi.fn();
-  const mockOpenFileDialog = vi.fn();
-  const mockHandleFileChange = vi.fn();
-
   beforeEach(() => {
     vi.clearAllMocks();
     useHashGeneratorStore.getState().reset();
-
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
-    vi.mocked(useFileUpload).mockReturnValue({
-      fileInputRef: { current: null },
-      handleFileChange: mockHandleFileChange,
-      openFileDialog: mockOpenFileDialog,
-    });
   });
 
   it('should initialize and synchronize algo and encoding props into store', () => {

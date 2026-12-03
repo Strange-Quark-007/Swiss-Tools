@@ -12,10 +12,10 @@ import { AppCommandProvider } from '@/components/providers/app-command-provider'
 import { CookieConsentProvider } from '@/components/providers/cookie-consent-provider';
 import { GAPageViewTracker } from '@/components/providers/ga-page-view-tracker';
 import { RegisterStores } from '@/components/providers/register-stores';
+import { ToasterProvider } from '@/components/providers/toaster-provider';
 import { ViewTransitionProvider } from '@/components/providers/view-transition-provider';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { Toaster } from '@/components/ui/sonner';
 import { APP_NAME, CREATOR_NAME, customScrollbarCss } from '@/constants/common';
 import { DEFAULT_APP_KEYWORDS } from '@/constants/seo';
 import { getT } from '@/i18n/utils';
@@ -123,7 +123,7 @@ export default async function RootLayout({ children }: Props) {
                   <AppSidebar />
                   <RegisterStores />
                   <GAPageViewTracker />
-                  <Toaster richColors position="top-center" swipeDirections={['top']} />
+                  <ToasterProvider />
                   <main className="flex flex-col w-full min-h-screen">
                     <AppNavbar title={title} />
                     {children}
