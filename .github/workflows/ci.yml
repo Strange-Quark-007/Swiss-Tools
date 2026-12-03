@@ -61,12 +61,11 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          mkdir -p coverage
-          pnpm test:coverage -- --coverage.reporter=text | tee coverage/coverage-text.txt
+          pnpm test:coverage -- --coverage.reporter=text | tee "${{ runner.temp }}/coverage-text.txt"
 
       - name: Check coverage gaps
         id: coverage_gaps
-        run: node scripts/check-coverage-gaps.mjs
+        run: node scripts/check-coverage-gaps.mjs "${{ runner.temp }}/coverage-text.txt"
 
       - name: Comment coverage gaps on PR
         if: github.event_name == 'pull_request'

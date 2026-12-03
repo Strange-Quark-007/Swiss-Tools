@@ -1,4 +1,4 @@
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -86,6 +86,7 @@ if (borderIndices.length >= 3) {
   markdown += '### Coverage Report\n\nCould not parse coverage table.\n';
 }
 
+await mkdir(path.dirname(outputMdPath), { recursive: true });
 await writeFile(outputMdPath, markdown, 'utf8');
 
 if (process.env.GITHUB_STEP_SUMMARY) {
