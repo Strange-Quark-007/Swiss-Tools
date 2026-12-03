@@ -2,10 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MIME_TYPE } from '@/constants/common';
-import { useDownloadFile } from '@/hooks/use-download-file';
-import { useFileUpload } from '@/hooks/use-file-upload';
 import { useUrlSearchParams } from '@/hooks/use-search-params';
 import { testT } from '@/test-helpers/i18n';
+import { mockDownloadFile, mockOpenFileDialog } from '@/test-helpers/mocks';
 
 import { EncoderDecoder } from '../encoder-decoder';
 import { useEncoderDecoderStore } from '../encoder-decoder-store';
@@ -17,21 +16,12 @@ vi.mock('@/hooks/use-search-params', () => ({
 
 describe('EncoderDecoder', () => {
   const mockSetSearchParamMode = vi.fn();
-  const mockDownloadFile = vi.fn();
-  const mockOpenFileDialog = vi.fn();
-  const mockHandleFileChange = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
     useEncoderDecoderStore.getState().reset();
 
     vi.mocked(useUrlSearchParams).mockReturnValue([MODES.encode.value, mockSetSearchParamMode]);
-    vi.mocked(useDownloadFile).mockReturnValue(mockDownloadFile);
-    vi.mocked(useFileUpload).mockReturnValue({
-      fileInputRef: { current: null },
-      handleFileChange: mockHandleFileChange,
-      openFileDialog: mockOpenFileDialog,
-    });
   });
 
   it('should initialize and synchronize codec and mode props into store', () => {
