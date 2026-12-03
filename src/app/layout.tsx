@@ -113,6 +113,12 @@ export default async function RootLayout({ children }: Props) {
         <JsonLd data={generateWebsiteJsonLd()} />
       </head>
       <body className={cn('antialiased', geistSans.variable, geistMono.variable)}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-md focus:ring-2 focus:ring-ring"
+        >
+          {t('app.skipToMain')}
+        </a>
         <Analytics />
         <ViewTransitionProvider>
           <NextIntlClientProvider locale={locale}>
@@ -124,7 +130,7 @@ export default async function RootLayout({ children }: Props) {
                   <RegisterStores />
                   <GAPageViewTracker />
                   <ToasterProvider />
-                  <main className="flex flex-col w-full min-h-screen">
+                  <main id="main-content" tabIndex={-1} className="flex flex-col w-full min-h-screen outline-none">
                     <AppNavbar title={title} />
                     {children}
                   </main>

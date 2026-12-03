@@ -126,6 +126,12 @@ describe('RootLayout (app/layout.tsx)', () => {
     expect(screen.getByTestId('app-sidebar')).toBeDefined();
     expect(screen.getByTestId('analytics')).toBeDefined();
     expect(screen.getByTestId('toaster')).toBeDefined();
+
+    const skipLink = screen.getByRole('link', { name: testT('app.skipToMain') });
+    expect(skipLink.getAttribute('href')).toBe('#main-content');
+    const main = screen.getByRole('main');
+    expect(main.id).toBe('main-content');
+    expect(main.tabIndex).toBe(-1);
   });
 
   it('should handle missing x-pathname header', async () => {

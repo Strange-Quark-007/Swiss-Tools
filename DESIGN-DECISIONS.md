@@ -389,8 +389,8 @@ While Magic Drop is the primary consumer today, decoupling `Ingestible` from the
 
 ## ADR-011: Roving `tabIndex` and `Alt + Arrow` Spatial Navigation
 
-- **PR:** Pending
-- **Affected Files:** `src/keyboard-navigation/dom.ts`, `src/keyboard-navigation/use-roving-focus.ts`, `src/keyboard-navigation/use-spatial-navigation.ts`, `src/components/app-layout/app-sidebar.tsx`, `src/components/sidebar/category-list.tsx`, `src/components/app-converter/panel-actions.tsx`, `src/components/app-converter/converter-actions.tsx`, `src/components/app-converter/converter-panel.tsx`, `src/components/content-layout/split-view.tsx`
+- **PR:** [PR #180](https://github.com/Strange-Quark-007/Swiss-Tools/pull/180)
+- **Affected Files:** `src/app/layout.tsx`, `src/keyboard-navigation/dom.ts`, `src/keyboard-navigation/use-roving-focus.ts`, `src/keyboard-navigation/use-spatial-navigation.ts`, `src/components/app-layout/app-sidebar.tsx`, `src/components/sidebar/category-list.tsx`, `src/components/app-converter/panel-actions.tsx`, `src/components/app-converter/converter-actions.tsx`, `src/components/app-converter/converter-panel.tsx`, `src/components/content-layout/split-view.tsx`
 
 ### Context
 

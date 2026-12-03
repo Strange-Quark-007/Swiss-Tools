@@ -2,6 +2,7 @@
   "app.meta.description": "{appName}: Your digital Swiss Army Knife for the web. A modular, browser-based toolbox for everyone.",
   "app.meta.title": "{appName} | Modular Web Utilities for Everyone",
   "app.name": "Swiss Tools",
+  "app.skipToMain": "Skip to main content",
 
   "areaConverter.description": "Convert areas between square meters, square feet, acres, and more.",
   "areaConverter.fromPlaceholder": "Enter area in {from}",
