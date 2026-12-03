@@ -20,7 +20,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { hslToUi, hslUiToNormalized } from '@/features/color-picker/utils';
 
-import { BaseButton } from '../../button';
+import { BaseButton } from './button';
 
 export const DEFAULT_HSL_COLOR = { mode: 'hsl', h: 0, s: 0, l: 1, alpha: 1 } as const;
 

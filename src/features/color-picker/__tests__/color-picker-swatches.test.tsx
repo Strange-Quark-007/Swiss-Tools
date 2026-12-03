@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DEFAULT_HSL_COLOR } from '@/components/ui/shadcn-io/color-picker';
+import { DEFAULT_HSL_COLOR } from '@/components/ui/color-picker';
 import { testT } from '@/test-helpers/i18n';
 
 import { useColorPickerStore } from '../color-picker-store';

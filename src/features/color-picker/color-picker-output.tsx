@@ -4,8 +4,8 @@ import { formatHex8, formatHsl, formatRgb } from 'culori/fn';
 import { PanelActions } from '@/components/app-converter/panel-actions';
 import { FlexContainer } from '@/components/content-layout/flex-container';
 import { Text } from '@/components/typography/text';
+import { PercentageInput } from '@/components/ui/color-picker';
 import { Input } from '@/components/ui/input';
-import { PercentageInput } from '@/components/ui/shadcn-io/color-picker';
 import { useT } from '@/i18n/utils';
 
 import { useColorPickerStore } from './color-picker-store';

@@ -5,13 +5,13 @@ import { useState } from 'react';
 import { Button } from '@/components/common/button';
 import { TooltipWrapper } from '@/components/common/tooltip-wrapper';
 import { Text } from '@/components/typography/text';
-import { Input } from '@/components/ui/input';
 import {
   ColorPickerAlpha,
   ColorPickerHue,
   ColorPickerSelection,
   ColorPickerWidget,
-} from '@/components/ui/shadcn-io/color-picker';
+} from '@/components/ui/color-picker';
+import { Input } from '@/components/ui/input';
 import { useT } from '@/i18n/utils';
 
 import { MAX_SWATCHES, useColorPickerStore } from './color-picker-store';
